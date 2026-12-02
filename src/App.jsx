@@ -195,13 +195,12 @@ function HomeSection({ imageLinks, setActiveTab }) {
           <h2 className="reel-section-title">The Reel</h2>
           <a
             className="reel-watch-link"
-            href={followSocialLinks.vimeo}
+            href="https://vimeo.com/1246411262"
             target="_blank"
             rel="noreferrer"
           >
             Watch the Reel
           </a>
-          <p className="reel-wip-note">Full reel in progress &mdash; more work landing soon.</p>
         </div>
       </section>
 
