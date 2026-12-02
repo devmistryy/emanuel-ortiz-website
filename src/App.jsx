@@ -29,6 +29,7 @@ const imageLinks = {
   clients: [
     { name: 'Blumhouse', src: '/images/clients/blumhouse.png' },
     { name: 'Cheetos', src: '/images/clients/cheetos.png' },
+    { name: 'TCL', src: '/images/clients/tcl.svg' },
     { name: 'Dead Atlantic', src: '/images/clients/dead-atlantic.png' },
     { name: 'Blinkko', src: '/images/clients/blinkko.png' },
     { name: 'Mark', src: '/images/clients/mark.png' },
@@ -49,6 +50,8 @@ const imageLinks = {
     grandmasBirthday: '/images/work/grandmas-birthday.jpg',
     partakeInTheHolidays: '/images/work/partake-in-the-holidays.jpg',
     chaosConcerto: '/images/work/chaos-concerto.jpg',
+    furEveryone: '/images/work/fur-everyone.jpg',
+    forward: '/images/work/forward.jpg',
     chase: '/images/work/chase.jpg',
   },
 }
@@ -264,6 +267,11 @@ function WorkSection({ imageLinks, setActiveTab }) {
       link: 'https://youtu.be/eLkXxmLYNF0?is=jnD7F0rUGVZpMYIX',
     },
     {
+      title: 'FÜR EVERYONE',
+      name: 'TCL',
+      image: imageLinks.work.furEveryone,
+    },
+    {
       title: "GRANDMA'S BIRTHDAY",
       name: 'Lucas',
       image: imageLinks.work.grandmasBirthday,
@@ -280,6 +288,12 @@ function WorkSection({ imageLinks, setActiveTab }) {
       name: 'Emanuel Ortiz (Award Winning Sound Design)',
       image: imageLinks.work.chaosConcerto,
       link: 'https://vimeo.com/1086667627',
+    },
+    {
+      title: 'FORWARD',
+      name: 'Alex Guo',
+      image: imageLinks.work.forward,
+      link: 'https://www.youtube.com/watch?v=Hi_cckxYGtk',
     },
     {
       title: 'BREATH HELD',
@@ -327,7 +341,8 @@ function WorkSection({ imageLinks, setActiveTab }) {
             if (!project.link) {
               return (
                 <div key={project.title} className="work-card work-card-pending">
-                  <div className="work-card-thumb work-card-thumb-empty">
+                  <div className={project.image ? 'work-card-thumb' : 'work-card-thumb work-card-thumb-empty'}>
+                    {project.image && <img src={project.image} alt={project.title} />}
                     <span className="work-card-pending-badge">Coming Soon</span>
                   </div>
                   {caption}
